@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanjay M S — Mining Engineering, AI/ML &amp; Data-Driven Decision Systems</title>
+<meta name="description" content="Mining engineering portfolio of Sanjay M S, focused on AI/ML, drilling telemetry, field data systems, and data-driven decision support for mining and engineering workflows.">
+<meta name="theme-color" content="#0A0E10">
+<meta property="og:title" content="Sanjay M S — Mining Engineering, AI/ML &amp; Data-Driven Decision Systems">
+<meta property="og:description" content="Mining engineering portfolio of Sanjay M S, focused on AI/ML, drilling telemetry, field data systems, and data-driven decision support for mining and engineering workflows.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://sanjaysomasundaram.com/">
+<meta property="og:site_name" content="Sanjay M S">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sanjaysomasundaram.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0E10'/%3E%3Cpath d='M4 24h6v-6h6v-6h6V6h6' stroke='%233FD9C0' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<script>document.documentElement.className='js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E10; --bg-2:#0F1518; --bg-3:#151D21;
+  --fg:#EAF0EE; --fg-2:#B4C4C0; --fg-3:#8FA5A0;
+  --teal:#3FD9C0; --teal-2:#7FE9D8; --teal-dim:#1E5F56;
+  --amber:#E8B455; --amber-dim:#5A4318;
+  --line:#1E2A2E; --line-2:#2C3D42; --line-3:#40565C;
+  --disp:"Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --sans:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --rail:0px;
+  --pad:clamp(1.15rem,4vw,4rem);
+  --head-h:60px;
+}
+@media(min-width:900px){:root{--rail:88px}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--head-h) + 16px)}
+/* mobile anchors must clear both the header and the compact depth bar */
+@media(max-width:899px){html{scroll-padding-top:calc(var(--head-h) + 38px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);
+  font-size:clamp(1rem,.97rem + .2vw,1.06rem);line-height:1.62;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+::selection{background:var(--teal);color:var(--bg)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:2px}
+
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--teal);color:var(--bg);
+  padding:.85rem 1.25rem;font-family:var(--mono);font-size:.85rem;font-weight:600;text-decoration:none}
+.skip:focus{left:var(--rail)}
+
+.page{padding-left:var(--rail)}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:var(--pad)}
+
+/* ---------------- depth rail (desktop) ---------------- */
+.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:40;
+  background:var(--bg-2);border-right:1px solid var(--line);display:none}
+@media(min-width:900px){.rail{display:block}}
+.rail-ticks{position:absolute;inset:0}
+.rail-ticks i{position:absolute;right:0;height:1px;background:var(--line-2)}
+.rail-ticks i.maj{background:var(--line-3);width:18px}
+.rail-ticks i.min{width:9px}
+.rail-lab{position:absolute;right:24px;font-family:var(--mono);font-size:.68rem;font-weight:500;
+  color:var(--fg-3);transform:translateY(-50%);letter-spacing:.03em}
+.datum{position:absolute;left:0;right:0;height:2px;background:var(--teal);top:0}
+.datum b{position:absolute;right:6px;top:8px;font-family:var(--mono);font-size:.72rem;
+  color:var(--teal);font-weight:600;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.rail-cap{position:absolute;bottom:16px;left:0;right:0;margin:0 auto;text-align:center;
+  font-family:var(--mono);font-size:.66rem;font-weight:500;color:var(--fg-3);letter-spacing:.16em;
+  writing-mode:vertical-rl;transform:rotate(180deg);height:11rem}
+
+/* ---------------- compact depth indicator (mobile) ---------------- */
+.mrail{position:fixed;left:0;right:0;top:var(--head-h);z-index:39;display:flex;align-items:center;gap:.5rem;
+  height:22px;padding:0 var(--pad);background:var(--bg-2);border-bottom:1px solid var(--line)}
+@media(min-width:900px){.mrail{display:none}}
+.mrail-track{position:relative;flex:1;height:3px;background:var(--line-2);overflow:hidden}
+.mrail-track i{position:absolute;top:0;bottom:0;width:1px;background:var(--bg-2)}
+.mrail-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--teal)}
+.mrail b{font-family:var(--mono);font-size:.68rem;font-weight:600;color:var(--teal);
+  letter-spacing:.02em;font-variant-numeric:tabular-nums;min-width:3.4em;text-align:right}
+.mrail span{font-family:var(--mono);font-size:.62rem;font-weight:500;color:var(--fg-3);letter-spacing:.12em}
+
+/* ---------------- header ---------------- */
+.site-head{position:sticky;top:0;z-index:45;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--head-h)}
+.mark{font-family:var(--disp);font-weight:600;letter-spacing:-.02em;font-size:1.05rem;
+  text-decoration:none;display:inline-flex;align-items:center;gap:.6rem;
+  min-height:44px;padding-block:.3rem}
+.mark svg{display:block;flex:none}
+.nav-list{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+.nav-list a{display:inline-flex;align-items:center;min-height:44px;padding:0 .75rem;
+  font-family:var(--mono);font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--fg-2);text-decoration:none;transition:color .2s}
+.nav-list a:hover,.nav-list a:focus-visible{color:var(--teal)}
+.menu-btn{display:none;align-items:center;gap:.5rem;min-height:44px;min-width:44px;padding:0 .7rem;
+  background:transparent;border:1px solid var(--line-2);color:var(--fg-2);cursor:pointer;
+  font-family:var(--mono);font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.menu-btn:hover{color:var(--teal);border-color:var(--line-3)}
+@media(max-width:899px){
+  .js .menu-btn{display:inline-flex}
+  /* Menu as a material that arrives: blur and scale together, anchored to the
+     button that opened it. Never display:none while animating, so a second tap
+     can grab and reverse it mid-flight. */
+  .js .nav-list{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;
+    background:color-mix(in srgb,var(--bg-2) 88%,transparent);backdrop-filter:blur(18px) saturate(150%);
+    border-bottom:1px solid var(--line);padding:.35rem var(--pad) .75rem;
+    transform-origin:top right;transform:translateY(-6px) scale(.985);opacity:0;
+    filter:blur(4px);pointer-events:none;
+    transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),filter .3s cubic-bezier(.22,1,.36,1)}
+  .js .nav-list.open{transform:none;opacity:1;filter:blur(0);pointer-events:auto}
+  .js .nav-list a{min-height:52px;padding:0;font-size:.85rem;border-top:1px solid var(--line)}
+}
+
+/* ---------------- the survey field ----------------
+   The hero's own media layer now bleeds past the section edge and fades out
+   inside About, so the artwork crosses that seam as ONE layer. Below it the
+   language continues only as drawn geometry — no second photographic band. */
+
+/* About must sit above the hero media that overruns into it. */
+#about{position:relative;z-index:1}
+
+/* Projects — a drawn instrument grid: fine depth rules and a tick column,
+   confined to the top of the section behind the project card. */
+#work{position:relative;isolation:isolate}
+#work::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:min(560px,52%);z-index:-1;pointer-events:none;
+  background-image:
+    repeating-linear-gradient(180deg,color-mix(in srgb,var(--teal) 26%,transparent) 0 1px,transparent 1px 52px),
+    repeating-linear-gradient(90deg,color-mix(in srgb,var(--teal) 16%,transparent) 0 1px,transparent 1px 132px);
+  opacity:.5;
+  -webkit-mask-image:linear-gradient(200deg,transparent 0 34%,rgba(0,0,0,.7) 72%,rgba(0,0,0,.95) 100%);
+  mask-image:linear-gradient(200deg,transparent 0 34%,rgba(0,0,0,.7) 72%,rgba(0,0,0,.95) 100%)}
+
+/* Contact — the language thins to a single ticked depth rule. */
+.contact{position:relative;isolation:isolate}
+.contact::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--teal) 34%,transparent) 0 1px,transparent 1px 26px);
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.9),transparent 62%);
+  mask-image:linear-gradient(90deg,rgba(0,0,0,.9),transparent 62%)}
+
+@media(max-width:939px){#work::before{display:none}}
+
+/* ---------------- hero ---------------- */
+.hero{position:relative;overflow:visible}
+/* One field, one fade. The media deliberately overruns the hero's bottom edge
+   and dies inside the section below, so the artwork crosses the boundary as a
+   single continuous layer. Ending it at the edge — even softly — read as the
+   hero stopping and a new background starting. */
+.hero-media{position:absolute;inset:0 0 var(--hero-bleed,-300px) 0;pointer-events:none;background:var(--bg);
+  -webkit-mask-image:linear-gradient(180deg,#000 0 76%,rgba(0,0,0,.55) 88%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0 76%,rgba(0,0,0,.55) 88%,transparent 100%)}
+@media(max-width:939px){.hero-media{--hero-bleed:-190px}}
+/* canvas fallback: off unless the image fails or data-saver is on */
+.hero-media canvas{position:absolute;inset:0;width:100%;height:100%;display:none;opacity:.6}
+.hero-media.canvas-on canvas{display:block}
+.hero-media picture{position:absolute;inset:0;display:block}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:72% 50%;
+  filter:brightness(1.06) saturate(1.12) contrast(1.04);mix-blend-mode:screen;opacity:1}
+@media(max-width:939px){.hero-media img{object-position:78% 50%}}
+/* Desktop: the scrim covers only where the copy sits. The survey field on the
+   right is left completely unmasked so the graphic reads at full strength. */
+.hero-media::after{content:"";position:absolute;inset:0;
+  /* Two layers: a proportional gradient for the overall balance, plus a
+     pixel-anchored wash that tracks the copy column itself — percentages alone
+     drift off the text as the viewport narrows and let contours under the lede. */
+  background:
+    linear-gradient(96deg,
+      var(--bg) 0 30%,
+      color-mix(in srgb,var(--bg) 86%,transparent) 44%,
+      color-mix(in srgb,var(--bg) 40%,transparent) 58%,
+      transparent 72%),
+    linear-gradient(90deg,
+      var(--bg) 0 340px,
+      color-mix(in srgb,var(--bg) 72%,transparent) 660px,
+      color-mix(in srgb,var(--bg) 30%,transparent) 850px,
+      transparent 1000px)}
+/* Stacked layouts: dim to focus behind the copy, but let the top breathe so the
+   contours stay visible instead of washing out to flat black. */
+@media(max-width:939px){
+  /* Top stays open so the artwork reads behind the credentials and headline;
+     the mid band tightens where the lede sits. */
+  .hero-media::after{background:linear-gradient(180deg,
+    color-mix(in srgb,var(--bg) 22%,transparent) 0%,
+    color-mix(in srgb,var(--bg) 52%,transparent) 22%,
+    color-mix(in srgb,var(--bg) 86%,transparent) 46%,
+    color-mix(in srgb,var(--bg) 92%,transparent) 100%)}
+}
+.hero-in{position:relative;padding-block:clamp(2.5rem,9vh,6rem) clamp(2.5rem,7vh,4.5rem)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.42fr);gap:clamp(1.75rem,5vw,4rem);align-items:center}
+@media(max-width:940px){.hero-grid{grid-template-columns:1fr;gap:2rem}}
+
+.standfirst{font-family:var(--mono);font-size:clamp(.76rem,.72rem + .2vw,.86rem);font-weight:500;
+  line-height:1.7;letter-spacing:.03em;color:var(--fg-2);margin:0 0 1.25rem;
+  padding-bottom:1rem;border-bottom:1px solid var(--line-2);max-width:56ch}
+.standfirst b{color:var(--teal);font-weight:600}
+h1{font-family:var(--disp);font-weight:600;font-size:clamp(2.35rem,6vw,4.7rem);line-height:1.03;
+  letter-spacing:-.035em;margin:0 0 1.25rem;max-width:17ch;text-wrap:balance}
+h1 span{color:var(--teal)}
+.lede{max-width:54ch;color:var(--fg-2);font-size:clamp(1.02rem,1rem + .3vw,1.18rem);margin:0 0 1.9rem}
+
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.1rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:0 1.4rem;
+  font-family:var(--disp);font-size:.98rem;font-weight:600;letter-spacing:-.01em;text-decoration:none;
+  background:var(--teal);color:#04100D;border:1px solid var(--teal);transition:background .2s,border-color .2s}
+.btn:hover,.btn:focus-visible{background:var(--teal-2);border-color:var(--teal-2)}
+.btn svg{flex:none}
+/* Feedback on press, not on release — instant, then a critically damped settle. */
+.btn,.nav-list a,.mark,.mailto,.menu-btn,.elsewhere a{
+  transition:transform .34s cubic-bezier(.22,1,.36,1),color .2s,background .2s,border-color .2s;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active{transform:scale(.975);transition-duration:.09s}
+.menu-btn:active,.mark:active,.mailto:active{transform:scale(.98);transition-duration:.09s}
+.nav-list a:active,.elsewhere a:active{transform:scale(.99);transition-duration:.09s}
+/* Secondary action: same footprint, quieter material. */
+.btn-ghost{background:transparent;color:var(--teal);border-color:var(--line-3);font-weight:500}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:transparent;color:var(--teal-2);border-color:var(--teal)}
+.btn-note{display:inline-flex;align-items:center;min-height:48px;
+  font-family:var(--mono);font-size:.78rem;font-weight:500;letter-spacing:.04em;color:var(--fg-3)}
+
+.portrait{margin:0;position:relative}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:52% 20%;
+  filter:grayscale(1) contrast(1.02) brightness(1.1);border:1px solid var(--line-2)}
+.portrait figcaption{margin-top:.6rem;font-family:var(--mono);font-size:.72rem;font-weight:500;
+  color:var(--fg-3);letter-spacing:.03em}
+/* Stacked: the copy leads. A visitor must get the headline and both actions
+   inside the first viewport; the portrait supports underneath. */
+@media(max-width:940px){.portrait{max-width:240px}
+  .standfirst{font-size:.74rem;line-height:1.6;margin-bottom:1rem;padding-bottom:.85rem}}
+
+/* ---------------- sections ---------------- */
+.band{padding-block:clamp(3rem,8vh,6rem);border-bottom:1px solid var(--line)}
+h2{font-family:var(--disp);font-weight:600;font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.08;
+  letter-spacing:-.028em;margin:0;max-width:20ch;text-wrap:balance}
+.band-head{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(1.25rem,5vw,4rem);
+  align-items:end;margin-bottom:clamp(1.75rem,4vw,2.75rem)}
+@media(max-width:860px){.band-head{grid-template-columns:1fr;gap:1rem}}
+.band-head p{margin:0;color:var(--fg-2);max-width:54ch}
+.prose p{color:var(--fg-2);max-width:68ch;margin:0 0 1.05rem}
+.prose strong{color:var(--fg);font-weight:600}
+
+/* about: four compact proof blocks carrying the qualifications the hero drops */
+.about-sub{margin:.7rem 0 0;color:var(--fg-2);max-width:44ch;
+  font-size:clamp(1.02rem,1rem + .25vw,1.16rem)}
+.proofs{list-style:none;margin:clamp(2rem,4vw,2.75rem) 0 0;padding:0;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));
+  border-top:1px solid var(--line-2)}
+.proofs li{padding:1.15rem 1.5rem 1.4rem 0;border-bottom:1px solid var(--line)}
+.p-k{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.1em;
+  color:var(--teal);display:block;margin-bottom:.5rem}
+.p-t{font-family:var(--disp);font-weight:600;font-size:1.08rem;letter-spacing:-.02em;
+  display:block;margin-bottom:.45rem}
+.p-d{color:var(--fg-2);font-size:.96rem;line-height:1.55;display:block}
+
+/* ---------------- project ---------------- */
+.project-head{margin-top:clamp(1.5rem,4vw,2.5rem);
+  border-top:1px solid var(--line-2);padding-top:clamp(1.25rem,3vw,1.75rem)}
+.proj-index{font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--teal);margin:0 0 .6rem}
+.proj-title{font-family:var(--disp);font-weight:600;font-size:clamp(1.8rem,4.2vw,3.1rem);line-height:1.04;
+  letter-spacing:-.035em;margin:0 0 .55rem;max-width:22ch}
+.proj-sub{color:var(--fg-2);max-width:52ch;margin:0 0 1.1rem;font-size:clamp(1.02rem,1rem + .25vw,1.14rem)}
+.proj-body{color:var(--fg-2);max-width:64ch;margin:0 0 1.25rem}
+.proj-context{margin:1.1rem 0 0;font-family:var(--mono);font-size:.8rem;color:var(--fg-2)}
+.proj-context strong{color:var(--fg);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:0;padding:0}
+.tags li{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.05em;
+  color:var(--fg-2);border:1px solid var(--line-2);padding:.32rem .6rem;white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));
+  border-top:1px solid var(--line-2);margin-top:clamp(1.75rem,4vw,2.5rem)}
+.facts div{padding:.95rem 1.25rem 1.05rem 0;border-bottom:1px solid var(--line)}
+.facts dt{font-family:var(--mono);font-size:.7rem;font-weight:500;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--fg-3);margin-bottom:.35rem}
+.facts dd{margin:0;font-size:.96rem;color:var(--fg)}
+
+figure{margin:0}
+.shot{border:1px solid var(--line-2);background:var(--bg-2);padding:clamp(.35rem,1vw,.7rem)}
+.shot img{width:100%}
+
+/* ---------------- system evidence ----------------
+   The screenshot is the proof the whole case study rests on, so it gets its
+   own announced moment and a real instrument frame rather than sitting in the
+   flow as a supporting picture. Nothing overlays it. */
+.evidence{margin:clamp(2rem,5vw,3.25rem) 0 clamp(2.25rem,5vw,3.25rem)}
+.evidence-head{max-width:66ch;margin-bottom:clamp(1rem,2.5vw,1.5rem)}
+.ev-label{display:flex;align-items:center;gap:.7rem;margin:0 0 .55rem;
+  font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--teal)}
+.ev-label::after{content:"";height:1px;flex:1;
+  background:linear-gradient(90deg,var(--teal-dim),transparent)}
+.evidence h3{font-family:var(--disp);font-weight:600;font-size:clamp(1.45rem,2.8vw,2.15rem);
+  letter-spacing:-.028em;line-height:1.1;margin:0 0 .65rem;display:block}
+.ev-cap{color:var(--fg-2);margin:0;max-width:64ch;font-size:clamp(1rem,.98rem + .2vw,1.08rem)}
+
+.ev-frame{position:relative;background:var(--bg-2);border:1px solid var(--line-2);
+  box-shadow:0 34px 90px -46px rgba(0,0,0,.95)}
+.ev-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;
+  padding:.6rem .85rem;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--fg-2)}
+.ev-bar span:last-child{color:var(--fg-3)}
+.ev-plate{padding:clamp(.4rem,1.1vw,.75rem)}
+.ev-plate img{width:100%;display:block}
+/* registration ticks: the frame reads as a measured plate, not a card */
+.ev-frame::before,.ev-frame::after{content:"";position:absolute;width:15px;height:15px;pointer-events:none}
+.ev-frame::before{top:-1px;left:-1px;border-top:2px solid var(--teal);border-left:2px solid var(--teal)}
+.ev-frame::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--teal);border-right:2px solid var(--teal)}
+.ev-foot{margin-top:.75rem;font-family:var(--mono);font-size:.76rem;color:var(--fg-2);
+  line-height:1.6;max-width:76ch}
+@media(max-width:600px){
+  /* full-bleed on phones so the panels are big enough to actually inspect */
+  .ev-frame{margin-inline:calc(var(--pad) * -1);border-inline:0}
+  .ev-frame::before,.ev-frame::after{display:none}
+}
+.cap{margin-top:.8rem;font-family:var(--mono);font-size:.78rem;font-weight:400;color:var(--fg-2);
+  line-height:1.65;max-width:74ch}
+
+.case-intro{margin:clamp(1.75rem,4vw,2.5rem) 0 0;max-width:70ch;
+  font-size:clamp(1.04rem,1rem + .3vw,1.18rem);line-height:1.6;color:var(--fg-2);
+  border-left:1px solid var(--teal-dim);padding-left:clamp(1rem,2.5vw,1.5rem)}
+/* case study */
+.case{margin-top:clamp(2.25rem,5vw,3.5rem);display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));
+  gap:clamp(1.5rem,3.5vw,3rem) clamp(1.75rem,4vw,3.5rem)}
+.case section{border-top:1px solid var(--line-2);padding-top:1rem}
+h3{font-family:var(--disp);font-weight:600;font-size:1.12rem;letter-spacing:-.02em;margin:0 0 .7rem;
+  display:flex;align-items:baseline;gap:.65rem}
+h3 i{font-family:var(--mono);font-style:normal;font-size:.76rem;font-weight:600;color:var(--teal);
+  letter-spacing:.04em;flex:none}
+.case p{color:var(--fg-2);margin:0 0 .85rem;font-size:.99rem;line-height:1.62;max-width:56ch}
+.case p:last-child{margin-bottom:0}
+.case strong{color:var(--fg);font-weight:600}
+.case ul{margin:0;padding-left:1.1rem;color:var(--fg-2);font-size:.99rem;line-height:1.6}
+.case li{margin-bottom:.4rem}
+.case li::marker{color:var(--teal-dim)}
+
+/* honest status note */
+.status-note{border-left:2px solid var(--amber);padding:.15rem 0 .15rem 1rem;margin:0 0 .85rem}
+.status-note p{margin:0;color:var(--fg-2)}
+.status-note b{color:var(--amber);font-weight:600}
+
+/* pipeline */
+.pipe{margin-top:clamp(2.25rem,5vw,3.5rem);position:relative;
+  padding-left:clamp(1.25rem,4vw,3rem);border-left:1px solid var(--line-2)}
+.pipe-row{position:relative;padding:1.3rem 0;border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:3.4rem minmax(0,17rem) minmax(0,1fr);
+  gap:clamp(.7rem,2.5vw,2rem);align-items:baseline}
+@media(max-width:800px){.pipe-row{grid-template-columns:3.4rem minmax(0,1fr);row-gap:.3rem}
+  .pipe-row .p-what{grid-column:2}}
+.pipe-row::before{content:"";position:absolute;left:calc(-1 * clamp(1.25rem,4vw,3rem) - 1px);top:1.8rem;
+  width:clamp(.75rem,2.2vw,1.5rem);height:1px;background:var(--line-2)}
+.pipe-row::after{content:"";position:absolute;left:calc(-1 * clamp(1.25rem,4vw,3rem) - 4px);top:calc(1.8rem - 3px);
+  width:7px;height:7px;background:var(--bg);border:1px solid var(--teal);border-radius:50%}
+.pipe-row:last-child::after{border-color:var(--amber);background:var(--amber)}
+.p-n{font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--teal);letter-spacing:.04em}
+.pipe-row:last-child .p-n{color:var(--amber)}
+.p-name{font-family:var(--disp);font-weight:600;font-size:clamp(1.1rem,1.9vw,1.42rem);
+  letter-spacing:-.02em;line-height:1.18}
+.p-what{color:var(--fg-2);font-size:.97rem;line-height:1.58}
+
+/* reviewer message */
+.term{margin-top:clamp(2.25rem,5vw,3.25rem);border:1px solid var(--line-2);background:var(--bg-2);max-width:80ch}
+.term-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;padding:.65rem .95rem;
+  border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.72rem;font-weight:500;
+  color:var(--fg-2);text-transform:uppercase;letter-spacing:.07em}
+.term-flag{display:inline-flex;align-items:center;gap:.4rem;color:var(--amber);font-weight:600}
+.term>p{margin:0;padding:1.15rem .95rem;font-family:var(--mono);font-size:.86rem;line-height:1.75;color:var(--fg)}
+.term>p b{color:var(--amber);font-weight:600}
+.term-foot{margin:0;padding:0 .95rem 1.1rem;font-family:var(--mono);font-size:.75rem;color:var(--fg-2);line-height:1.6}
+
+/* readouts — each states why it matters */
+.readouts{list-style:none;margin:clamp(2rem,4vw,3rem) 0 0;padding:0;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));
+  border-top:1px solid var(--line-2)}
+.readouts li{padding:1.15rem 1.5rem 1.35rem 0;border-bottom:1px solid var(--line)}
+.readouts .n{font-family:var(--disp);font-weight:600;font-size:clamp(1.5rem,2.5vw,2rem);line-height:1.05;
+  letter-spacing:-.03em;display:block;color:var(--teal);font-variant-numeric:tabular-nums}
+.readouts .k{font-family:var(--mono);font-size:.72rem;font-weight:500;text-transform:uppercase;
+  letter-spacing:.07em;color:var(--fg-3);margin:.55rem 0 .5rem;display:block}
+.readouts .w{color:var(--fg-2);font-size:.92rem;line-height:1.55;display:block}
+
+/* ---------------- contact + footer ---------------- */
+.contact{padding-block:clamp(3.5rem,10vh,6rem)}
+.contact-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:clamp(1.75rem,5vw,4rem);align-items:start}
+@media(max-width:860px){.contact-in{grid-template-columns:1fr}}
+.contact h2{font-size:clamp(1.9rem,4.2vw,3.1rem);max-width:16ch;margin-bottom:1rem}
+.contact p{color:var(--fg-2);max-width:48ch;margin:0 0 1.5rem}
+.mailto{display:inline-flex;align-items:center;gap:.65rem;min-height:48px;
+  font-family:var(--disp);font-size:clamp(1.05rem,2.2vw,1.5rem);font-weight:600;letter-spacing:-.02em;
+  text-decoration:none;color:var(--teal);border-bottom:1px solid var(--teal-dim);transition:border-color .25s}
+.mailto:hover,.mailto:focus-visible{border-color:var(--teal)}
+.mail-addr{margin:.9rem 0 0;font-family:var(--mono);font-size:.82rem;color:var(--fg-2)}
+.avail{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-2)}
+.avail li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem;
+  min-height:52px;padding:.6rem 0;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:.8rem;font-weight:500;color:var(--fg-2)}
+.avail em{font-style:normal;color:var(--fg-3);font-size:.76rem;letter-spacing:.04em}
+/* a linked row spreads like the plain rows, and keeps a full-height target */
+.avail li:has(a){padding:0}
+.avail li a{display:flex;flex:1;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:.4rem 1rem;min-height:52px;text-decoration:none;color:var(--fg-2);transition:color .2s}
+.avail li a:hover,.avail li a:focus-visible{color:var(--teal)}
+.avail li a:hover em,.avail li a:focus-visible em{color:var(--teal)}
+
+.site-foot{border-top:1px solid var(--line);padding-block:clamp(2rem,5vh,3rem) clamp(2rem,5vh,3rem)}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));
+  gap:1.5rem 2rem;font-family:var(--mono);font-size:.8rem;color:var(--fg-2)}
+.foot-grid h2{font-family:var(--mono);font-size:.7rem;font-weight:600;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--fg-3);margin:0 0 .6rem;max-width:none}
+.foot-grid a{color:var(--fg-2);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.foot-grid a:hover,.foot-grid a:focus-visible{color:var(--teal)}
+.foot-grid address{font-style:normal;line-height:1.8}
+.foot-base{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:.74rem;color:var(--fg-3);display:flex;flex-wrap:wrap;
+  gap:.5rem 2rem;justify-content:space-between}
+
+/* ---------------- motion ---------------- */
+.js .rv{opacity:0;transform:translateY(14px);
+  transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .js .rv{opacity:1!important;transform:none!important;transition:none}
+  /* Gentler equivalent, not the absence of feedback: cross-fade, no movement. */
+  .btn,.nav-list a,.mark,.mailto,.menu-btn,.elsewhere a{transition:color .2s,background .2s,border-color .2s}
+  .btn:active,.menu-btn:active,.mark:active,.mailto:active,
+  .nav-list a:active,.elsewhere a:active{transform:none}
+  .js .nav-list{transition:opacity .2s ease;transform:none;filter:none}
+  .js .nav-list.open{transform:none;filter:none}
+  .datum,.mrail-fill{transition:none!important}
+}
+/* Translucency is decorative here — make the surfaces solid when asked. */
+@media(prefers-reduced-transparency:reduce){
+  .site-head{background:var(--bg);backdrop-filter:none}
+  .js .nav-list{background:var(--bg-2);backdrop-filter:none;filter:none}
+  .hero-media img{opacity:.85}
+}
+/* High contrast: near-solid chrome, defined borders, and the hero image pulled
+   back so type sits on an almost flat ground. */
+@media(prefers-contrast:more){
+  :root{--fg-2:#D5E2DF;--fg-3:#B3C6C2;--line:#3A4C51;--line-2:#4E656B}
+  .site-head{background:var(--bg);backdrop-filter:none;border-bottom-color:var(--line-2)}
+  .js .nav-list{background:var(--bg);backdrop-filter:none}
+  .hero-media img{opacity:.42;filter:brightness(.9) saturate(1)}
+  .hero-media::after{background:linear-gradient(96deg,var(--bg) 0 40%,
+    color-mix(in srgb,var(--bg) 70%,transparent) 62%,color-mix(in srgb,var(--bg) 45%,transparent) 100%)}
+  .btn{border-color:#04100D}
+  .menu-btn{border-color:var(--line-3)}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="rail" aria-hidden="true">
+  <div class="rail-ticks" id="ticks"></div>
+  <div class="datum" id="datum"><b>0%</b></div>
+  <p class="rail-cap">PAGE PROGRESS</p>
+</div>
+
+<div class="page">
+
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="mark" href="#top">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <path d="M1 15h4.5v-4H10V7h4.5V3H17" stroke="#3FD9C0" stroke-width="1.6"/>
+      </svg>
+      Sanjay M S
+    </a>
+    <nav aria-label="Primary">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navList">Menu</button>
+      <ul class="nav-list" id="navList">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="mrail" aria-hidden="true">
+  <span>DEPTH</span>
+  <div class="mrail-track" id="mtrack"><div class="mrail-fill" id="mfill"></div></div>
+  <b id="mval">0%</b>
+</div>
+
+<main id="main">
+<div id="top"></div>
+
+<section class="hero">
+  <!-- Hero media: art-directed survey graphic, with the code-native canvas
+       retained as the fallback for image failure and data-saver mode. -->
+  <div class="hero-media" id="heroMedia" aria-hidden="true">
+    <canvas id="terrain"></canvas>
+    <picture id="heroPic">
+      <!-- WebP only: the sips-produced AVIFs render black under mix-blend-mode:
+           screen, and WebP is the smaller file for this artwork regardless. -->
+      <source type="image/webp" media="(max-width:939px)" sizes="100vw"
+              srcset="assets/hero-fabric2-mobile-440.webp?v=3 440w, assets/hero-fabric2-mobile-880.webp?v=3 880w">
+      <source type="image/webp" sizes="100vw"
+              srcset="assets/hero-fabric2-desktop-1440.webp?v=3 1440w, assets/hero-fabric2-desktop-2200.webp?v=3 2200w">
+      <img id="heroImg" src="assets/hero-fabric2-desktop-1440.webp?v=3" alt=""
+           width="2740" height="1070" decoding="async">
+    </picture>
+  </div>
+  <div class="hero-in wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="standfirst"><b>Mining Engineering MEng candidate</b> · Applied AI/ML · Perth&nbsp;/&nbsp;Kalgoorlie, Western Australia</p>
+        <h1>Engineering intelligence for <span>mining data</span>.</h1>
+        <p class="lede">I build mining-focused data systems that turn messy field signals into clearer, data-driven engineering decisions.</p>
+        <div class="actions">
+          <a class="btn" href="#work">
+            View portfolio projects
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1v12M2.5 8.5L7 13l4.5-4.5" stroke="currentColor" stroke-width="1.7"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#evidence">See system evidence</a>
+          <span class="btn-note">CV available on request</span>
+        </div>
+      </div>
+      <figure class="portrait">
+        <picture>
+          <source type="image/webp" srcset="assets/portrait-400.webp 400w, assets/portrait-800.webp 800w" sizes="(max-width:940px) 280px, 400px">
+          <img src="assets/portrait-800.webp" alt="Sanjay M S, photographed outdoors at Curtin University" width="1456" height="1092" fetchpriority="high" decoding="async">
+        </picture>
+        <figcaption>Sanjay M S — Perth / Kalgoorlie, Western Australia</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band wrap" id="about" aria-labelledby="about-h">
+  <div class="band-head">
+    <div>
+      <p class="ev-label" style="color:var(--fg-3)">About</p>
+      <h2 id="about-h">About Sanjay</h2>
+      <p class="about-sub">Mining engineering, AI/ML, and data-driven decision making.</p>
+    </div>
+    <p>Based around <strong style="color:var(--fg)">Perth / Kalgoorlie, Western Australia</strong>.</p>
+  </div>
+  <div class="prose rv">
+    <p>I am a mining engineer currently completing a Master's in Mining Engineering, with a background in <strong>civil engineering</strong> and <strong>Business Management from Lancaster University, UK</strong>. My work sits at the intersection of mining operations, field telemetry, and applied AI/ML.</p>
+    <p>I am interested in practical systems that create leverage: tools that clean messy data, reduce tedious manual review, and help engineering teams make better decisions from trusted signals.</p>
+  </div>
+  <ul class="proofs rv">
+    <li>
+      <span class="p-k">01</span>
+      <span class="p-t">Mining Engineering</span>
+      <span class="p-d">Physical understanding of drilling, field data, and operational context.</span>
+    </li>
+    <li>
+      <span class="p-k">02</span>
+      <span class="p-t">Civil Engineering</span>
+      <span class="p-d">Systems thinking, structures, and disciplined engineering judgment.</span>
+    </li>
+    <li>
+      <span class="p-k">03</span>
+      <span class="p-t">Business Management</span>
+      <span class="p-d">Operational value, decision making, and understanding where technical work creates leverage.</span>
+    </li>
+    <li>
+      <span class="p-k">04</span>
+      <span class="p-t">Applied AI/ML</span>
+      <span class="p-d">Data cleaning, pattern recognition, algorithm-assisted review, and decision-support workflows.</span>
+    </li>
+  </ul>
+</section>
+
+<section class="band wrap" id="work" aria-labelledby="work-h">
+  <div class="band-head">
+    <div>
+      <p class="ev-label" style="color:var(--fg-3)">Portfolio projects</p>
+      <h2 id="work-h">Projects at the intersection of mining, telemetry, and AI.</h2>
+    </div>
+    <p>A focused archive of technical work where field data, engineering judgment, and applied AI/ML come together to support better decisions.</p>
+  </div>
+
+  <div class="project-head rv">
+    <p class="proj-index">Project 1</p>
+    <h3 class="proj-title">Drilling Telemetry Data-Cleaning Tool</h3>
+    <p class="proj-sub">Rod string length, measured hole depth, and algorithm-assisted depth correction.</p>
+    <p class="proj-body">A review workflow for cleaning drilling telemetry by comparing rod string length, measured hole depth, and algorithm-derived depth traces. The tool helps surface mismatches, guide correction decisions, and make tedious data QA easier to review.</p>
+    <ul class="tags">
+      <li>Mining Engineering</li><li>Drilling Telemetry</li><li>Data Cleaning</li>
+      <li>Python</li><li>Depth Correction</li><li>Decision Support</li>
+    </ul>
+    <p class="proj-context">Built at the <strong>Drilling Analytics and Research Centre (DARC)</strong>, Curtin University.</p>
+  </div>
+
+  <dl class="facts rv">
+    <div><dt>Context</dt><dd>Drilling Analytics and Research Centre, Curtin University</dd></div>
+    <div><dt>Role</dt><dd>Design and build — sole developer</dd></div>
+    <div><dt>Stack</dt><dd>Python · TDMS · Matplotlib · desktop GUI</dd></div>
+    <div><dt>Output</dt><dd>Cleaned TDMS + CSV, checked against surveyed depth</dd></div>
+  </dl>
+
+  <figure class="evidence" id="evidence">
+    <div class="evidence-head">
+      <p class="ev-label">System evidence</p>
+      <h3>The tool in review mode.</h3>
+      <p class="ev-cap">Four synchronized panels place drilling signals beside depth references, helping the reviewer inspect where algorithmic depth, measured hole depth, and rod string length agree or diverge.</p>
+    </div>
+    <div class="ev-frame">
+      <div class="ev-bar">
+        <span>Review mode · Comparison graphs</span>
+        <span>Shift 2026-05-07 → 05-08</span>
+      </div>
+      <div class="ev-plate">
+        <picture>
+          <source type="image/webp" srcset="assets/tool-1240.webp 1240w, assets/tool-2000.webp 2000w" sizes="(max-width:600px) 100vw, (max-width:900px) 92vw, 1200px">
+          <img src="assets/tool-1240.webp" alt="The tool's comparison view: four synced plot panels showing load cell against hydraulic torque, feed rate against RPM, reviewed hole depth against corrected bit depth, and reviewed rod string length against head position, with approved runs marked as bands." width="2000" height="1299" decoding="async">
+        </picture>
+      </div>
+    </div>
+    <figcaption class="ev-foot">A proposed correction is judged against what the rig was physically doing at that moment, rather than accepted on the strength of the algorithm alone.</figcaption>
+  </figure>
+
+  <p class="case-intro rv">This project reflects the kind of leverage I care about: taking a slow, manual review process and turning it into a more guided workflow, so engineers can spend less time chasing noisy data and more time making decisions from trusted signals.</p>
+
+  <div class="case">
+    <section class="rv">
+      <h3><i>01</i> The engineering problem</h3>
+      <p>Drilling telemetry is valuable, but field data is often messy. Depth traces, rod string length, and measured hole depth can drift out of alignment, creating tedious review work before the data can be trusted.</p>
+      <p>The drift is systematic rather than random: every time a rod is added to the string, the relationship between logged depth and the hole shifts by a step, and the error accumulates across a shift.</p>
+    </section>
+
+    <section class="rv">
+      <h3><i>02</i> Why it matters</h3>
+      <p>Depth is the index every other measurement is filed against. Load, torque, feed rate and RPM are only interpretable if you know <strong>where in the hole</strong> they were recorded.</p>
+      <p>Cleaner telemetry creates better downstream decisions. When the data is easier to inspect and trust, teams can spend more energy on analysis, planning, and operational judgment instead of repetitive manual cleanup.</p>
+    </section>
+
+    <section class="rv">
+      <h3><i>03</i> The data</h3>
+      <p>Multi-file <strong>TDMS</strong> shift telemetry from a drill rig. The shift shown spans <strong>2026-05-07 22:08 to 2026-05-08 08:59</strong> — a single night shift, roughly 380,000 samples.</p>
+      <p>Channels used: load cell, hydraulic torque, feed rate, RPM, head position, rod string length, the connection channel, raw bit depth, and reviewed hole depth.</p>
+    </section>
+
+    <section class="rv">
+      <h3><i>04</i> My approach</h3>
+      <p>I built a workflow that compares the available depth references, highlights likely mismatches, and supports algorithm-assisted correction. The goal is not to replace engineering review, but to make the review process faster, clearer, and more reliable.</p>
+      <p>Candidates are scored by confidence and put in front of an engineer to merge, delete, or approve. Where alignment is weak the tool says so plainly instead of quietly guessing — the reviewer keeps the decision, and the file keeps a record of it.</p>
+    </section>
+
+    <section class="rv">
+      <h3><i>05</i> Tools and methods</h3>
+      <ul>
+        <li>Python, reading multi-file TDMS telemetry into one continuous record</li>
+        <li>Channel logic over the connection and rod-length signals to propose candidates</li>
+        <li>Confidence scoring against expected rod length and target depth</li>
+        <li>Matplotlib comparison plots, decimated for interactive review</li>
+        <li>Desktop GUI with a review table and a synced graphs tab</li>
+        <li>A job queue and worker, so shifts are processed in batches rather than one at a time</li>
+      </ul>
+    </section>
+
+    <section class="rv">
+      <h3><i>06</i> How the result was validated</h3>
+      <p><strong>Tolerance check.</strong> Each candidate's rod string length is compared against its assigned target; anything outside <strong>±1.05 m</strong> is flagged for the reviewer rather than applied.</p>
+      <p><strong>Reconciliation.</strong> Corrected hole depth and corrected bit depth are confirmed synced, checked against surveyed depth, and the count of approved intervals is reconciled against the expected count — 8 against 8 in the shift shown.</p>
+    </section>
+
+    <section class="rv">
+      <h3><i>07</i> My contribution</h3>
+      <p>I designed and built the tool as the sole developer: the detection logic, the confidence scoring, the review interface, the synced comparison plots, the queue and worker, and the export path.</p>
+      <p>The drilling domain context and the data came from the research centre.</p>
+    </section>
+
+    <section class="rv">
+      <h3><i>08</i> Current status</h3>
+      <div class="status-note">
+        <p><b>Stated honestly:</b> this is a working tool that processes real shift data end to end and has been used to review real shifts.</p>
+      </div>
+      <p>I do not have adoption figures, measured time savings, or accuracy against a labelled benchmark — so I am not reporting any. Those numbers would need a study I have not yet run.</p>
+    </section>
+
+    <section class="rv">
+      <h3><i>09</i> Known limitations</h3>
+      <ul>
+        <li>Confidence scoring is heuristic, not a learned model</li>
+        <li>Weak-alignment cases still require an engineer's judgement</li>
+        <li>Decimation is for display only — corrections apply to full-resolution data</li>
+        <li>Validation depends on surveyed depth being available for the hole</li>
+        <li>No labelled ground-truth set yet, so detection precision and recall are unmeasured</li>
+      </ul>
+    </section>
+
+    <section class="rv">
+      <h3><i>10</i> The next engineering step</h3>
+      <p>Assemble a labelled set of reviewed shifts, then measure precision and recall on rod-add detection against it.</p>
+      <p>Only with that baseline does it make sense to ask whether a learned classifier beats the current heuristic — otherwise there is nothing to compare against.</p>
+    </section>
+  </div>
+
+  <div class="pipe rv">
+    <div class="pipe-row"><span class="p-n">01</span><span class="p-name">Raw TDMS</span><span class="p-what">Multi-file shift telemetry ingested and aligned into one continuous record.</span></div>
+    <div class="pipe-row"><span class="p-n">02</span><span class="p-name">Detect rod-adds</span><span class="p-what">Candidates found from the connection and rod-length channels, each scored by confidence.</span></div>
+    <div class="pipe-row"><span class="p-n">03</span><span class="p-name">Review &amp; approve</span><span class="p-what">The engineer merges, deletes, or approves candidates against the synced comparison graphs.</span></div>
+    <div class="pipe-row"><span class="p-n">04</span><span class="p-name">Corrected TDMS + CSV</span><span class="p-what">Depth rewritten, checked against surveyed depth, exported for downstream analysis.</span></div>
+  </div>
+
+  <div class="term rv">
+    <div class="term-bar">
+      <span>Message to reviewer</span>
+      <span class="term-flag">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1L11.5 11h-11L6 1z" stroke="currentColor" stroke-width="1.2"/><path d="M6 4.5v3M6 8.9v.6" stroke="currentColor" stroke-width="1.3"/></svg>
+        Alignment weak
+      </span>
+    </div>
+    <p>Run ending at index <b>21082</b> has actual Rod String Length <b>234.00 m</b> far from its assigned target (<b>230.60 m</b>, tolerance <b>1.05 m</b>) — candidate-to-target-depth alignment is weak.</p>
+    <p class="term-foot">The tool declining to auto-drive, and handing the call back to the reviewer. This behaviour is the point of the project: a correction nobody checked is not a correction.</p>
+  </div>
+
+  <ul class="readouts rv">
+    <li>
+      <span class="n">380k → 12,255</span>
+      <span class="k">Samples decimated at stride 31</span>
+      <span class="w">Review has to be interactive. Plotting every sample makes the interface unusable; stride-31 decimation keeps the shape of the signal while staying responsive.</span>
+    </li>
+    <li>
+      <span class="n">8 / 8</span>
+      <span class="k">Approved against expected intervals</span>
+      <span class="w">The count is itself a check. If approved rod-adds don't reconcile with the expected number, something in the shift has been missed or double-counted.</span>
+    </li>
+    <li>
+      <span class="n">±1.05 m</span>
+      <span class="k">Rod-length tolerance before a flag</span>
+      <span class="w">A rod is a fixed length. Beyond this deviation the candidate is probably misaligned, so the tool flags it for review instead of applying it.</span>
+    </li>
+    <li>
+      <span class="n">4 pairs</span>
+      <span class="k">Channels synced in the review view</span>
+      <span class="w">Mechanical channels sit beside depth channels, so a proposed correction can be judged against what the rig was physically doing at that moment.</span>
+    </li>
+  </ul>
+
+  <figure class="rv" style="margin-top:clamp(2.25rem,5vw,3.5rem);max-width:600px">
+    <div class="shot"><picture>
+      <source type="image/webp" srcset="assets/pipeline-600.webp 600w, assets/pipeline-1200.webp 1200w" sizes="(max-width:700px) 92vw, 600px">
+      <img src="assets/pipeline-600.webp" alt="Four-stage pipeline diagram: raw TDMS multi-file shift telemetry, detect rod-adds from connection and rod-length channels, review and approve confidence-scored candidates, and corrected TDMS plus CSV verified against surveyed depth." width="1200" height="1200" loading="lazy" decoding="async">
+    </picture></div>
+    <figcaption class="cap">The pipeline as presented to the research centre.</figcaption>
+  </figure>
+</section>
+
+<section class="contact wrap" id="contact" aria-labelledby="contact-h">
+  <div class="contact-in">
+    <div>
+      <h2 id="contact-h">Open to work where field data becomes decision intelligence.</h2>
+      <p>I'm interested in mining, drilling, telemetry QA, data cleaning, applied AI/ML, and decision-support systems for engineering teams. I'm especially drawn to work where practical tools can create leverage inside complex field operations.</p>
+      <a class="mailto" href="mailto:mssanjay013@gmail.com">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 5.5L8 9l4.5-3.5M1.5 3h13v10h-13z" stroke="currentColor" stroke-width="1.3"/></svg>
+        Start a conversation
+      </a>
+      <p class="mail-addr">mssanjay013@gmail.com</p>
+    </div>
+    <ul class="avail">
+      <li><a href="https://www.linkedin.com/in/sanjay-somasundaram/" target="_blank" rel="noopener noreferrer">LinkedIn <em>sanjay-somasundaram &#8599;</em></a></li>
+      <li>Curriculum vitae <em>Available on request</em></li>
+      <li>Project code <em>Research centre — not public</em></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot wrap">
+  <div class="foot-grid">
+    <div>
+      <h2>Location</h2>
+      <address>
+        Perth / Kalgoorlie<br>
+        Western Australia
+      </address>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <a href="mailto:mssanjay013@gmail.com">mssanjay013@gmail.com</a><br>
+      <a href="https://www.linkedin.com/in/sanjay-somasundaram/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+    <div>
+      <h2>Discipline</h2>
+      <address>
+        Mining engineering<br>
+        Applied AI/ML for field data systems
+      </address>
+    </div>
+    <div>
+      <h2>Study</h2>
+      <address>
+        M.Eng Mining — in progress<br>
+        Business Management, Lancaster University, UK
+      </address>
+    </div>
+  </div>
+  <div class="foot-base">
+    <span>Sanjay M S</span>
+    <span>Engineering intelligence for mining data</span>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---- mobile menu ---- */
+  var btn=document.getElementById('menuBtn'),list=document.getElementById('navList');
+  function isMobile(){return innerWidth<900}
+  /* The panel is never display:none while animating, so a tap during the
+     transition grabs it and reverses from wherever it currently is. `inert`
+     keeps the closed panel out of the focus order and the a11y tree. */
+  function setMenu(open){
+    btn.setAttribute('aria-expanded',String(open));
+    list.classList.toggle('open',open);
+    if(open)list.removeAttribute('inert'); else list.setAttribute('inert','');
+  }
+  function closeMenu(){if(isMobile())setMenu(false)}
+  function syncMenu(){
+    if(isMobile())setMenu(btn.getAttribute('aria-expanded')==='true');
+    else{list.classList.remove('open');list.removeAttribute('inert');btn.setAttribute('aria-expanded','false');}
+  }
+  btn.addEventListener('click',function(){
+    setMenu(btn.getAttribute('aria-expanded')!=='true');
+  });
+  list.addEventListener('click',function(e){if(e.target.tagName==='A')closeMenu()});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&btn.getAttribute('aria-expanded')==='true'){closeMenu();btn.focus();}
+  });
+  addEventListener('resize',syncMenu);
+  syncMenu();
+
+  /* ---- progress: desktop rail + compact mobile indicator ---- */
+  var ticks=document.getElementById('ticks'),datum=document.getElementById('datum'),
+      dval=datum.querySelector('b'),mfill=document.getElementById('mfill'),
+      mval=document.getElementById('mval'),mtrack=document.getElementById('mtrack');
+  var h='';
+  for(var i=0;i<=100;i++){
+    var maj=i%10===0;
+    h+='<i class="'+(maj?'maj':'min')+'" style="top:'+i+'%"></i>';
+    if(maj&&i>0&&i<100)h+='<span class="rail-lab" style="top:'+i+'%">'+i+'</span>';
+  }
+  ticks.innerHTML=h;
+  var mh='';
+  for(var j=1;j<10;j++)mh+='<i style="left:'+(j*10)+'%"></i>';
+  mtrack.insertAdjacentHTML('beforeend',mh);
+
+  /* The readout follows the scroll, but glides to it rather than stepping:
+     a critically damped approach, started from the current on-screen value so
+     a reversal mid-glide is continuous. Settles and stops — no idle rAF. */
+  var shown=0,target=0,gliding=false;
+  function paint(p){
+    var pct=Math.round(p*100);
+    datum.style.top=(p*100)+'%';
+    dval.textContent=pct+'%';
+    dval.style.top=p>0.93?'-20px':'8px';
+    mfill.style.width=(p*100)+'%';
+    mval.textContent=pct+'%';
+  }
+  function glide(){
+    shown+=(target-shown)*0.22;                 // damping ratio 1.0, no overshoot
+    if(Math.abs(target-shown)<0.0005){shown=target;gliding=false;paint(shown);return;}
+    paint(shown);requestAnimationFrame(glide);
+  }
+  function progress(){
+    var d=document.documentElement,max=d.scrollHeight-innerHeight;
+    target=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+    if(reduce.matches){shown=target;paint(shown);return;}
+    if(!gliding){gliding=true;requestAnimationFrame(glide);}
+  }
+  addEventListener('scroll',progress,{passive:true});
+  addEventListener('resize',progress);
+  progress();
+
+  /* ---- hero terrain: layered strata + telemetry lines ----
+     Static single frame on mobile / reduced motion. Animated only on wide
+     viewports, and paused whenever the hero is off-screen or the tab hidden. */
+  var c=document.getElementById('terrain');
+  if(c&&c.getContext){
+    var x=c.getContext('2d'),w=0,ht=0,dpr=Math.min(devicePixelRatio||1,2),raf=0,visible=true;
+    function size(){
+      w=c.clientWidth;ht=c.clientHeight;
+      if(!w||!ht)return false;
+      c.width=Math.round(w*dpr);c.height=Math.round(ht*dpr);x.setTransform(dpr,0,0,dpr,0,0);
+      return true;
+    }
+    function wave(off,amp,freq,phase){
+      var pts=[],i;
+      for(i=0;i<=w;i+=4)pts.push([i,off+Math.sin(i*freq+phase)*amp+Math.sin(i*freq*2.3+phase*1.7)*amp*.35]);
+      return pts;
+    }
+    function fill(pts,color,alpha){
+      x.beginPath();x.moveTo(0,ht);
+      pts.forEach(function(p){x.lineTo(p[0],p[1])});
+      x.lineTo(w,ht);x.closePath();
+      x.globalAlpha=alpha;x.fillStyle=color;x.fill();x.globalAlpha=1;
+    }
+    function stroke(pts,color,alpha,lw){
+      x.beginPath();
+      pts.forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});
+      x.globalAlpha=alpha;x.strokeStyle=color;x.lineWidth=lw||1;x.stroke();x.globalAlpha=1;
+    }
+    function frame(p){
+      x.clearRect(0,0,w,ht);
+      var a=wave(ht*.62,26,.0042,p*1.0);
+      fill(a,'#0F1518',1);stroke(a,'#1E5F56',.85);
+      var b=wave(ht*.78,20,.0055,p*1.5+2);
+      fill(b,'#0C1214',1);stroke(b,'#3FD9C0',.32);
+      stroke(wave(ht*.44,14,.0031,p*0.7+4),'#E8B455',.18);
+      stroke(wave(ht*.30,10,.0068,p*2.1+1),'#1E5F56',.34);
+    }
+    var t0=0;
+    function loop(now){
+      if(!t0)t0=now;
+      frame((now-t0)/26000);
+      raf=requestAnimationFrame(loop);
+    }
+    var enabled=false;
+    function animated(){return enabled && innerWidth>=900 && !reduce.matches && !document.hidden && visible}
+    function start(){ if(!raf && animated()) raf=requestAnimationFrame(loop); }
+    function stop(){ if(raf){cancelAnimationFrame(raf);raf=0;} }
+    function render(){
+      if(!enabled||!size())return;
+      stop();
+      if(animated()){t0=0;start();} else {frame(0);}
+    }
+    /* The canvas is the fallback, not the default: it turns on only when the
+       hero image cannot be used. Everything below keeps it dormant otherwise. */
+    var media=document.getElementById('heroMedia'),
+        pic=document.getElementById('heroPic'),
+        heroImg=document.getElementById('heroImg'),
+        conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+    function useCanvas(){
+      if(enabled)return;
+      if(pic&&pic.parentNode)pic.parentNode.removeChild(pic);
+      enabled=true;media.classList.add('canvas-on');render();
+    }
+    if(conn&&conn.saveData){
+      useCanvas();                       // data-saver: skip the download entirely
+    }else if(heroImg){
+      heroImg.addEventListener('error',useCanvas);
+      if(heroImg.complete&&heroImg.naturalWidth===0)useCanvas();
+    }else{
+      useCanvas();
+    }
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        visible=es[0].isIntersecting;
+        visible?start():stop();
+      },{threshold:0}).observe(c.parentElement);
+    }
+    document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
+    addEventListener('resize',render);
+    if(reduce.addEventListener)reduce.addEventListener('change',render);
+    render();
+  }
+
+  /* ---- reveals: enhancement only, content is visible without them ---- */
+  var rvs=[].slice.call(document.querySelectorAll('.rv'));
+  if(reduce.matches||!('IntersectionObserver' in window)){
+    rvs.forEach(function(e){e.classList.add('in')});
+  }else{
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{rootMargin:'240px 0px 240px 0px',threshold:0});
+    rvs.forEach(function(e){io.observe(e)});
+    // safety net: nothing stays hidden if the observer is outrun
+    addEventListener('load',function(){
+      setTimeout(function(){
+        rvs.forEach(function(e){
+          var r=e.getBoundingClientRect();
+          if(r.top<innerHeight+400)e.classList.add('in');
+        });
+      },400);
+    });
+  }
+})();
+</script>
+</body>
+</html>

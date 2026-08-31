@@ -1,0 +1,18 @@
+# macOS / OneDrive
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Source material and references — kept locally, not published
+*.jpeg
+*.png
+!site/assets/*
+DESIGN IDEAS/
+"DESIGN IDEAS"/
+
+# Archived direction explorations — not part of the live site
+site/designs/
+
+# Local tooling
+.claude/
