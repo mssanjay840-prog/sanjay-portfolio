@@ -31,6 +31,13 @@ step, no framework, and no dependencies. Serve `site/` and it works.
   media layer that bleeds past the hero's bottom edge and dissolves inside About.
   That bleed is what makes the hero flow into the next section instead of stopping
   at a hard seam. Do not "tidy" it back inside the hero.
+- **The hero portrait is a transparent cut-out** (`portrait-*.webp` carries alpha),
+  cut from `~/Desktop/SP/WhatsApp-Ready/Sanjay-01.png` with macOS Vision subject
+  lifting. It shows in colour, has no border, its lower and outer edges dissolve
+  into the page via CSS masks, and a soft dark falloff (`.portrait::before`) sits
+  behind it. Its caption carries its own dark plate because it sits on the live
+  contour field — without it the caption measured 1.28:1. Do not put the portrait
+  back in a bordered box or drop the caption plate.
 - **WebP-only image pipeline.** Never reintroduce AVIF — the AVIF encoder available
   on this machine produced files that decode to pure black. WebP is verified.
 - **Project 1 and the System Evidence screenshot.** The screenshot is the proof the
