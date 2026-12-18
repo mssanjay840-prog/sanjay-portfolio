@@ -225,6 +225,11 @@ h1 span{color:var(--teal)}
   filter:contrast(1.02);border:1px solid var(--line-2)}
 .portrait figcaption{margin-top:.6rem;font-family:var(--mono);font-size:.72rem;font-weight:500;
   color:var(--fg-3);letter-spacing:.03em}
+/* The caption sits on the live contour field, so it carries its own dark
+   plate: legibility must not depend on where the artwork's lines fall
+   (without it the caption measured 1.25:1). */
+.portrait figcaption{display:inline-block;padding:.3rem .55rem;margin-left:-.55rem;
+  background:color-mix(in srgb,var(--bg) 92%,transparent)}
 /* Stacked: the copy leads. A visitor must get the headline and both actions
    inside the first viewport; the portrait supports underneath. */
 @media(max-width:940px){.portrait{max-width:240px}

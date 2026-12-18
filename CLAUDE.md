@@ -31,6 +31,11 @@ step, no framework, and no dependencies. Serve `site/` and it works.
   media layer that bleeds past the hero's bottom edge and dissolves inside About.
   That bleed is what makes the hero flow into the next section instead of stopping
   at a hard seam. Do not "tidy" it back inside the hero.
+- **The portrait** is the colour studio photo in its bordered frame (Sanjay chose
+  the framed version over a cut-out). Its caption carries a dark plate because it
+  sits on the live contour field — without it the caption measured 1.25:1.
+  Keep the plate. A tighter or wider look needs a different *real* photo; do not
+  AI-extend his body to zoom out.
 - **WebP-only image pipeline.** Never reintroduce AVIF — the AVIF encoder available
   on this machine produced files that decode to pure black. WebP is verified.
 - **Project 1 and the System Evidence screenshot.** The screenshot is the proof the
