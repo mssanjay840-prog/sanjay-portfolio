@@ -221,28 +221,8 @@ h1 span{color:var(--teal)}
   font-family:var(--mono);font-size:.78rem;font-weight:500;letter-spacing:.04em;color:var(--fg-3)}
 
 .portrait{margin:0;position:relative}
-/* The portrait is a cut-out, so the contour field shows around it. Its lower
-   edge dissolves into the page like the hero artwork, and the outer edges
-   soften so the shoulders never end on a hard vertical line. */
-.portrait{isolation:isolate}
 .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:52% 20%;
-  filter:contrast(1.02);
-  -webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 97%),
-                     linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(180deg,#000 58%,transparent 97%),
-             linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);
-  mask-composite:intersect}
-/* The caption sits on the live contour field, so it carries its own dark
-   plate: legibility must not depend on where the artwork's lines fall. */
-.portrait figcaption{display:inline-block;padding:.3rem .55rem;margin-left:-.55rem;
-  background:color-mix(in srgb,var(--bg) 92%,transparent)}
-/* a soft dark falloff behind the figure keeps the contour lines out of the hair */
-.portrait::before{content:"";position:absolute;inset:-4% -14% -14% -14%;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse 60% 58% at 50% 44%,
-    color-mix(in srgb,var(--bg) 88%,transparent) 0,
-    color-mix(in srgb,var(--bg) 55%,transparent) 50%,
-    transparent 78%)}
+  filter:contrast(1.02);border:1px solid var(--line-2)}
 .portrait figcaption{margin-top:.6rem;font-family:var(--mono);font-size:.72rem;font-weight:500;
   color:var(--fg-3);letter-spacing:.03em}
 /* Stacked: the copy leads. A visitor must get the headline and both actions
@@ -543,8 +523,8 @@ h3 i{font-family:var(--mono);font-style:normal;font-size:.76rem;font-weight:600;
       </div>
       <figure class="portrait">
         <picture>
-          <source type="image/webp" srcset="assets/portrait-400.webp?v=3 400w, assets/portrait-800.webp?v=3 800w" sizes="(max-width:940px) 280px, 400px">
-          <img src="assets/portrait-800.webp?v=3" alt="Portrait of Sanjay M S" width="1086" height="1448" fetchpriority="high" decoding="async">
+          <source type="image/webp" srcset="assets/portrait-400.webp?v=2 400w, assets/portrait-800.webp?v=2 800w" sizes="(max-width:940px) 280px, 400px">
+          <img src="assets/portrait-800.webp?v=2" alt="Portrait of Sanjay M S" width="1086" height="1448" fetchpriority="high" decoding="async">
         </picture>
         <figcaption>Sanjay M S — Perth / Kalgoorlie, Western Australia</figcaption>
       </figure>
